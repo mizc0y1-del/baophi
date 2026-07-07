@@ -106,6 +106,10 @@ function tinhPhi(){
     let rate = data[type][range][age];
 
     let fee = value * 1000000 * rate / 100;
+    // Phí tối thiểu cho xe Không KD
+    if (type === "khongkd" && fee < 5000000) {
+    fee = 5000000;
+    }
     let tienHH = (fee / 1.1) * hh / 100;
     let thuVe = fee - tienHH;
 
